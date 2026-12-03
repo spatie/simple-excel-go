@@ -377,8 +377,12 @@ func (customBook) SheetNames() ([]string, error) { return []string{"Custom"}, ni
 func (customBook) Close() error                  { return nil }
 func (customBook) Rows(context.Context, string) iter.Seq2[[]any, error] {
 	return func(yield func([]any, error) bool) {
-		if yield([]any{"name"}, nil) {
-			yield([]any{"replacement"}, nil)
+		values := make([]any, 1)
+		for _, value := range []string{"name", "replacement", "second"} {
+			values[0] = value
+			if !yield(values, nil) {
+				return
+			}
 		}
 	}
 }
@@ -397,6 +401,10 @@ func (customOutput) Close() error             { return nil }
 func TestReplaceableEngines(t *testing.T) {
 	r := mustRead(t, "virtual.csv", excel.ReaderOptions{Open: func(string, excel.ReaderOptions) (excel.ReadBackend, error) { return customBook{}, nil }})
 	equal(t, collect(t, r)[0].Values, []any{"replacement"})
+	rows := collect(t, r.NoHeaderRow())
+	for i, want := range []string{"name", "replacement", "second"} {
+		equal(t, rows[i].Values, []any{want})
+	}
 	var output bytes.Buffer
 	w, err := excel.NewStreamWriter("virtual.ods", &output, excel.WriterOptions{HeaderStyle: "bold", Backend: func(out io.Writer) (excel.WriteBackend, error) { return customOutput{out}, nil }})
 	success(t, err)

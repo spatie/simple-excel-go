@@ -6,7 +6,7 @@ weight: 2
 You can install the package with Go 1.27 or newer:
 
 ```sh
-go get github.com/spatie/simple-excel-go@v0.1.0
+go get github.com/spatie/simple-excel-go@v0.1.1
 ```
 
 Import the module using its package name:

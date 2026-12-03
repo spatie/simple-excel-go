@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"iter"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -314,6 +315,8 @@ func (r *Reader) Rows(ctx context.Context) iter.Seq2[Row, error] {
 					}
 				}
 				values = padded
+			} else {
+				values = slices.Clone(values)
 			}
 			for i, v := range values {
 				if text, ok := v.(string); ok && r.trimValues != nil {

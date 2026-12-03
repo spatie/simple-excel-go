@@ -167,6 +167,8 @@ Use `ReaderOptions.ConfigureXLSX` to configure the native `*excelize.File` each 
 
 For a different engine, supply `ReaderOptions.Open`. It returns your implementation of `ReadBackend`. Header handling, trimming, skip and take still apply to the replacement's output. Each iterator owns its backend and closes it on completion or early break. Read-side close errors are ignored during row iteration, as with ordinary read-only files.
 
+The backend may reuse each slice yielded by `Rows` after the yield callback returns. The reader copies that slice before formatting or yielding it, including without headers, so retaining one row does not let later reads overwrite its values. This is a shallow copy. A backend returning mutable values such as maps or byte slices must give them an appropriate lifetime.
+
 ### Limiting the result set
 
 `Take` limits the number of data rows. `Skip` defines where to start after the header:

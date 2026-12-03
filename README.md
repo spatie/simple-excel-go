@@ -35,7 +35,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 Requires Go 1.27 or newer.
 
 ```sh
-go get github.com/spatie/simple-excel-go@v0.1.0
+go get github.com/spatie/simple-excel-go@v0.1.1
 ```
 
 ## Usage
@@ -65,6 +65,8 @@ See the [documentation](https://spatie.be/docs/simple-excel-go/v1/introduction),
 ## Testing
 
 ```sh
+go vet ./...
+staticcheck ./...
 go test -race ./...
 ```
 

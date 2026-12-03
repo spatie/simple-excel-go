@@ -60,6 +60,7 @@ func (r Row) Get(header string) (any, bool) {
 
 // ReadBackend permits replacing the format engine. Rows must stop when yield
 // returns false. Each query opens a new backend and closes it after iteration.
+// A backend may reuse its values slice after yield returns. Reader copies it.
 type ReadBackend interface {
 	SheetNames() ([]string, error)
 	Rows(context.Context, string) iter.Seq2[[]any, error]
