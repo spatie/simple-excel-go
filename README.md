@@ -7,20 +7,23 @@
 This package allows you to easily read and write simple Excel, CSV and ODS files. Rows are exposed as Go iterators, so you can process them without collecting the entire result.
 
 ```go
-reader, err := simpleexcel.NewReader("people.csv")
-if err != nil {
-    return err
-}
-for row, err := range reader.Rows(ctx) {
+func printEmails(ctx context.Context) error {
+    reader, err := simpleexcel.NewReader("people.csv")
     if err != nil {
         return err
     }
-    email, _ := row.Get("email")
-    fmt.Println(email)
+    for row, err := range reader.Rows(ctx) {
+        if err != nil {
+            return err
+        }
+        email, _ := row.Get("email")
+        fmt.Println(email)
+    }
+    return nil
 }
 ```
 
-The file extension selects the format. CSV and ODS reads stream records. Typed XLSX reads retain worksheet data and shared strings in memory. All writers process rows incrementally, with temporary disk storage for spreadsheet exports.
+Import `context`, `fmt` and `github.com/spatie/simple-excel-go`. The file extension selects the format. CSV and ODS reads stream records. Typed XLSX reads retain worksheet data and shared strings in memory. All writers process rows incrementally, with temporary disk storage for spreadsheet exports.
 
 ## Support us
 
@@ -43,19 +46,21 @@ go get github.com/spatie/simple-excel-go@v0.1.1
 ```go
 import simpleexcel "github.com/spatie/simple-excel-go"
 
-writer, err := simpleexcel.NewWriter("people.xlsx")
-if err != nil {
-    return err
-}
-defer writer.Close()
+func exportPeople() error {
+    writer, err := simpleexcel.NewWriter("people.xlsx")
+    if err != nil {
+        return err
+    }
+    defer writer.Close()
 
-if err := writer.AddRow(simpleexcel.Row{
-    Headers: []string{"first_name", "last_name"},
-    Values:  []any{"Jane", "Doe"},
-}); err != nil {
-    return err
+    if err := writer.AddRow(simpleexcel.Row{
+        Headers: []string{"first_name", "last_name"},
+        Values:  []any{"Jane", "Doe"},
+    }); err != nil {
+        return err
+    }
+    return writer.Close()
 }
-return writer.Close()
 ```
 
 Always close writers explicitly to receive finalization errors. A `Row` keeps column order without relying on map iteration. Reader and writer options expose format configuration, native XLSX layout, native ODS styles and replaceable engines.

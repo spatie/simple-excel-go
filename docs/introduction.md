@@ -8,18 +8,23 @@ This package allows you to easily read and write simple Excel, CSV and ODS files
 Here's an example on how to read an Excel or CSV file:
 
 ```go
-reader, err := simpleexcel.NewReader("people.csv")
-if err != nil {
-    return err
-}
-for row, err := range reader.Rows(ctx) {
+func printEmails(ctx context.Context) error {
+    reader, err := simpleexcel.NewReader("people.csv")
     if err != nil {
         return err
     }
-    email, _ := row.Get("email")
-    fmt.Println(email)
+    for row, err := range reader.Rows(ctx) {
+        if err != nil {
+            return err
+        }
+        email, _ := row.Get("email")
+        fmt.Println(email)
+    }
+    return nil
 }
 ```
+
+Import `context`, `fmt` and `github.com/spatie/simple-excel-go`. Constructor and iteration errors return to the caller.
 
 If the path ends with `.csv`, a CSV file is assumed. `.xlsx` selects Excel and `.ods` selects OpenDocument Spreadsheet. Use `ReaderOptions.Format` or `WriterOptions.Format` to override the extension.
 
