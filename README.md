@@ -23,7 +23,7 @@ func printEmails(ctx context.Context) error {
 }
 ```
 
-Import `context`, `fmt` and `github.com/spatie/simple-excel-go`. The file extension selects the format. CSV and ODS reads stream records. Typed XLSX reads retain worksheet data and shared strings in memory. All writers process rows incrementally, with temporary disk storage for spreadsheet exports.
+Import `context`, `fmt` and `github.com/spatie/simple-excel-go`. If the path ends with `.csv`, a CSV file is assumed. If it ends with `.xlsx`, an Excel file is assumed. ODS files use `.ods`. XLSX reads retain worksheet data and shared strings in memory.
 
 ## Support us
 
@@ -63,7 +63,7 @@ func exportPeople() error {
 }
 ```
 
-Always close writers explicitly to receive finalization errors. A `Row` keeps column order without relying on map iteration. Reader and writer options expose format configuration, native XLSX layout, native ODS styles and replaceable engines.
+Always call `Close` to finish writing the file and receive any error. Go garbage collection does not close the writer. A `Row` keeps column order using `Headers` and `Values` slices.
 
 See the [documentation](https://spatie.be/docs/simple-excel-go/v1/introduction), including [reading files](docs/reading-files.md) and [writing files](docs/writing-files.md).
 

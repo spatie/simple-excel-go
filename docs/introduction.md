@@ -24,10 +24,10 @@ func printEmails(ctx context.Context) error {
 }
 ```
 
-Import `context`, `fmt` and `github.com/spatie/simple-excel-go`. Constructor and iteration errors return to the caller.
+Import `context`, `fmt` and `github.com/spatie/simple-excel-go`.
 
 If the path ends with `.csv`, a CSV file is assumed. `.xlsx` selects Excel and `.ods` selects OpenDocument Spreadsheet. Use `ReaderOptions.Format` or `WriterOptions.Format` to override the extension.
 
-Rows are read through an iterator. CSV and ODS read records incrementally. Typed XLSX reads retain worksheet data and shared strings in memory. CSV writes directly to an output buffer, while XLSX and ODS spool row data to temporary files. Collecting rows yourself retains them in memory for any format.
+Behind the scenes Go iterators are used, so you can process rows without collecting the entire file. CSV and ODS read records incrementally. XLSX reads retain worksheet data and shared strings in memory.
 
 Start with [installation and setup](installation-and-setup), then read [reading files](reading-files) and [writing files](writing-files).
